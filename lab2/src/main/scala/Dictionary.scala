@@ -18,7 +18,6 @@
  *   Python
  *   Haskell
  */
-import scala.io.Source
 object Dictionary {
 
   /**
@@ -40,7 +39,7 @@ object Dictionary {
    */
   
   def loadFromFile(filePath: String, entityType: String): List[NamedEntity] = { // Leer las líneas del archivo
-    val lines = Source.fromFile(filePath).getLines().toList // Para cada línea, crear la instancia de la clase correcta
+    val lines = FileIO.readLines(filePath)
     lines.map { line => 
       entityType match { // Retornar la lista de entidades creadas
         case "Person" => new Person(line)
@@ -48,6 +47,7 @@ object Dictionary {
         case "University" => new University(line)
         case "Place" => new Place(line)
         case "ProgrammingLanguage" => new ProgrammingLanguage(line)
+        case _ => throw new IllegalArgumentException(s"Tipo desconocido: $entityType")
       }
     }
 
