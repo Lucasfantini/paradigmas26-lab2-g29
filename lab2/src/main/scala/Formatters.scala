@@ -59,6 +59,16 @@ object Formatters {
    *     University: 2
    */
   def formatEntityStats(counts: Map[String, Int]): String = {
-    ???
+    val sortedCounts 
+      = counts.toSeq.sortBy(-_._2) // ordena por cantidad de mayor a menor
+    
+    val statsLines = 
+      sortedCounts.map { 
+        case (entityType, count) => 
+          s"$entityType: $count" 
+      }.mkString("\n")
+    
+    s"""=== Estadísticas de entidades ===
+       |$statsLines""".stripMargin
   }
 }
