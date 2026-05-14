@@ -45,12 +45,13 @@ object Main {
           }
       }
 
+    val countByType = 
+      Analyzer.countByType(allDetectedEntities)
 
+    val stats = 
+      Formatters.formatEntityStats(countByType)
 
-
-
-
-
+    println(stats)
     // ------------------------------------------------------------------
     // Paso 3: Detectar entidades y mostrar resultados por post
     // ------------------------------------------------------------------
