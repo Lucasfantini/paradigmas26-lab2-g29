@@ -34,9 +34,9 @@ object Analyzer {
    *                    Person("Martin Odersky")
    *                  )
    */
-  def detectEntities(text: String, dictionary: List[NamedEntity]): List[NamedEntity] = {
-    ???
-  }
+   def detectEntities(text: String, dictionary: List[NamedEntity]): List[NamedEntity] = {
+    dictionary.filter(entity => text.contains(entity.text)).distinct // dictionary es la lista de entidades conocidas, filter devuelve solo las que aparecen en el texto, distinct elimina duplicados
+  } 
 
   /**
    * Cuenta cuántas entidades de cada tipo fueron detectadas.
